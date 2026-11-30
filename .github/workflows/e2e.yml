@@ -1,0 +1,29 @@
+# Pruebas E2E (Cypress) contra dev. Solo se lanzan a mano: usan un usuario de prueba real y
+# crean/borran snippets en el ambiente. Necesitan estos secretos del repo:
+#   E2E_BASE_URL, E2E_AUTH0_DOMAIN, E2E_AUTH0_USERNAME, E2E_AUTH0_PASSWORD
+name: E2E (dev)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  cypress:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cypress-io/github-action@v6
+        with:
+          command: npm run e2e
+        env:
+          CYPRESS_BASE_URL: ${{ secrets.E2E_BASE_URL }}
+          CYPRESS_AUTH0_DOMAIN: ${{ secrets.E2E_AUTH0_DOMAIN }}
+          CYPRESS_AUTH0_USERNAME: ${{ secrets.E2E_AUTH0_USERNAME }}
+          CYPRESS_AUTH0_PASSWORD: ${{ secrets.E2E_AUTH0_PASSWORD }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: cypress-screenshots
+          path: cypress/screenshots
+          if-no-files-found: ignore

@@ -26,3 +26,8 @@ dist-ssr
 .env*
 next-env.d.ts
 .next
+# Cypress
+cypress.env.json
+cypress/screenshots
+cypress/videos
+cypress/downloads

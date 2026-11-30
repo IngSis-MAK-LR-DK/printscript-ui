@@ -142,6 +142,7 @@ export const SnippetDetail = (props: SnippetDetailProps) => {
                 <Editor
                     value={code}
                     padding={10}
+                    data-testid="snippet-editor"
                     onValueChange={(code) => setCode(code)}
                     highlight={(code) => highlight(code, languages.js, "javascript")}
                     maxLength={1000}

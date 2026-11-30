@@ -72,6 +72,7 @@ export const SnippetExecution = ({snippetId, running, onFinished}: SnippetExecut
             <Editor
               value={code}
               padding={10}
+              data-testid="run-output"
               onValueChange={() => {}}
               readOnly
               highlight={(code) => highlight(code, languages.js, 'javascript')}
@@ -82,7 +83,7 @@ export const SnippetExecution = ({snippetId, running, onFinished}: SnippetExecut
               }}
             />
         </Bòx>
-        <OutlinedInput onKeyDown={handleEnter} value={input} onChange={e => setInput(e.target.value)}
+        <OutlinedInput inputProps={{"data-testid": "run-input"}} onKeyDown={handleEnter} value={input} onChange={e => setInput(e.target.value)}
                        disabled={!waitingInput}
                        placeholder={waitingInput ? "Type the input and press Enter" : "Type here"} fullWidth/>
       </>
