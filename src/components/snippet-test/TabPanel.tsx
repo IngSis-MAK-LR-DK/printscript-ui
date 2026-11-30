@@ -73,7 +73,7 @@ export const TabPanel = ({value, index, snippetId, test: initialTest, setTestCas
                 <Box sx={{px: 3}} display="flex" flexDirection="column" gap={2}>
                     <Box display="flex" flexDirection="column" gap={1}>
                         <Typography fontWeight="bold">Name</Typography>
-                        <TextField size="small" value={testData?.name ?? ""}
+                        <TextField size="small" value={testData?.name ?? ""} inputProps={{"data-testid": "test-name"}}
                                    onChange={(e) => setTestData({...testData, name: e.target.value})}/>
                     </Box>
                     <Box display="flex" flexDirection="column" gap={1}>
@@ -92,6 +92,7 @@ export const TabPanel = ({value, index, snippetId, test: initialTest, setTestCas
                             renderInput={(params) => (
                                 <TextField
                                     {...params}
+                                    inputProps={{...params.inputProps, "data-testid": "test-input"}}
                                 />
                             )}
                             options={[]}
@@ -113,6 +114,7 @@ export const TabPanel = ({value, index, snippetId, test: initialTest, setTestCas
                             renderInput={(params) => (
                                 <TextField
                                     {...params}
+                                    inputProps={{...params.inputProps, "data-testid": "test-expected-output"}}
                                 />
                             )}
                             options={[]}
@@ -126,15 +128,15 @@ export const TabPanel = ({value, index, snippetId, test: initialTest, setTestCas
                                 Remove
                             </Button>)
                         }
-                        <Button disabled={!testData?.name} onClick={() => setTestCase(testData ?? {})} variant={"outlined"} startIcon={<Save/>}>
+                        <Button data-testid="test-save" disabled={!testData?.name} onClick={() => setTestCase(testData ?? {})} variant={"outlined"} startIcon={<Save/>}>
                             Save
                         </Button>
-                        <Button onClick={() => testSnippet(testData ?? {})} variant={"contained"} startIcon={<BugReport/>}
+                        <Button data-testid="test-run" onClick={() => testSnippet(testData ?? {})} variant={"contained"} startIcon={<BugReport/>}
                                 disabled={running} disableElevation>
                             Test
                         </Button>
                         {result && (
-                            <Chip label={STATUS_CHIP[result.status].label} color={STATUS_CHIP[result.status].color}/>
+                            <Chip data-testid="test-result" label={STATUS_CHIP[result.status].label} color={STATUS_CHIP[result.status].color}/>
                         )}
                     </Box>
                     {running && (

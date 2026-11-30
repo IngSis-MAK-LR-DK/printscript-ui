@@ -109,3 +109,14 @@ If you get a 401 loop when getting the token:
 - [ ] Dockerize
 - [ ] CI/CD
 - [ ] Sockets*
+## Pruebas E2E (Cypress)
+
+Corren contra un ambiente real (dev), con un usuario de prueba de Auth0. Los specs están en
+`cypress/e2e/`: autenticación, navegación y el ciclo completo de un snippet (crear, correr por
+WebSocket, caso de prueba, editar, borrar).
+
+1. Copiá `cypress.env.example.json` a `cypress.env.json` (está en `.gitignore`) y completá el
+   dominio de Auth0 y el usuario de prueba. O usá variables `CYPRESS_AUTH0_DOMAIN`, etc.
+2. `CYPRESS_BASE_URL=https://<url-de-dev> npm run cypress` (interactivo) o `npm run e2e` (headless).
+
+En GitHub, el workflow **E2E (dev)** se lanza a mano y usa los secretos `E2E_*`.

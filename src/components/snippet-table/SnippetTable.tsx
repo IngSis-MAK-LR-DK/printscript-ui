@@ -102,7 +102,7 @@ export const SnippetTable = (props: SnippetTableProps) => {
             <MenuItem value="pending">Pending</MenuItem>
             <MenuItem value="failed">Could not check</MenuItem>
           </Select>
-          <Button ref={popoverRef} variant="contained" disableRipple sx={{boxShadow: 0}}
+          <Button ref={popoverRef} data-testid="add-snippet" variant="contained" disableRipple sx={{boxShadow: 0}}
                   onClick={() => setPopoverMenuOpened(true)}>
             <Add/>
             Add Snippet
@@ -143,7 +143,7 @@ export const SnippetTable = (props: SnippetTableProps) => {
         <AddSnippetModal defaultSnippet={snippet} open={addModalOpened}
                          onClose={() => setAddModalOpened(false)}/>
         <Menu anchorEl={popoverRef.current} open={popoverMenuOpened} onClick={handleClickMenu}>
-          <MenuItem onClick={() => setAddModalOpened(true)}>Create snippet</MenuItem>
+          <MenuItem data-testid="create-snippet" onClick={() => setAddModalOpened(true)}>Create snippet</MenuItem>
           <MenuItem onClick={() => inputRef?.current?.click()}>Load snippet from file</MenuItem>
         </Menu>
         <input hidden type={"file"} ref={inputRef} multiple={false} data-testid={"upload-file-input"}

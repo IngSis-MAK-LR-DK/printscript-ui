@@ -45,7 +45,7 @@ export const TestSnippetModal = ({open, onClose, snippetId}: TestSnippetModalPro
                     {testCases?.map((testCase) => (
                         <Tab key={testCase.id} label={testCase.name}/>
                     ))}
-                    <IconButton disableRipple onClick={() => setValue((testCases?.length ?? 0) + 1)}>
+                    <IconButton data-testid="test-add" disableRipple onClick={() => setValue((testCases?.length ?? 0) + 1)}>
                         <AddRounded />
                     </IconButton>
                 </Tabs>
