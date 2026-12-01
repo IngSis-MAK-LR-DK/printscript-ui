@@ -9,6 +9,14 @@ describe('Autenticacion', () => {
     })
   })
 
+  it('una ruta interna (/rules) tambien exige sesion', () => {
+    const domain = requiredEnv('AUTH0_DOMAIN')
+    cy.visit('/rules')
+    cy.origin(`https://${domain}`, () => {
+      cy.get('input#username', { timeout: 30000 }).should('be.visible')
+    })
+  })
+
   it('con sesion, entra directo a la tabla de snippets', () => {
     cy.loginToAuth0()
     cy.visit('/')

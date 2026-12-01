@@ -1,6 +1,7 @@
 # Pruebas E2E (Cypress) contra dev. Solo se lanzan a mano: usan un usuario de prueba real y
 # crean/borran snippets en el ambiente. Necesitan estos secretos del repo:
 #   E2E_BASE_URL, E2E_AUTH0_DOMAIN, E2E_AUTH0_USERNAME, E2E_AUTH0_PASSWORD
+# Opcional: variable E2E_SHARE_QUERY (prefijo de otro usuario del tenant para probar "compartir").
 name: E2E (dev)
 
 on:
@@ -21,6 +22,7 @@ jobs:
           CYPRESS_AUTH0_DOMAIN: ${{ secrets.E2E_AUTH0_DOMAIN }}
           CYPRESS_AUTH0_USERNAME: ${{ secrets.E2E_AUTH0_USERNAME }}
           CYPRESS_AUTH0_PASSWORD: ${{ secrets.E2E_AUTH0_PASSWORD }}
+          CYPRESS_SHARE_QUERY: ${{ vars.E2E_SHARE_QUERY }}
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
