@@ -14,6 +14,10 @@ export default defineConfig({
     // El backend arma todo de verdad (ejecucion por WebSocket, validacion asincrona): hay margen.
     defaultCommandTimeout: 15000,
     requestTimeout: 30000,
+    // Los modales (Add Snippet) son mas altos que la ventana por defecto (1000x660) y el boton
+    // Save queda fuera de alcance: con esta altura entran completos.
+    viewportWidth: 1440,
+    viewportHeight: 1100,
     video: false,
     retries: { runMode: 1, openMode: 0 },
   },

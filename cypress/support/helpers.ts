@@ -21,5 +21,5 @@ export const createSnippet = (name: string, code: string) => {
 export const openSnippet = (name: string) => {
   cy.get('input[aria-label="search"]').clear().type(name)
   cy.contains('[data-testid="snippet-row"]', name, { timeout: 30000 }).click()
-  cy.get('[data-testid="snippet-editor"]', { timeout: 30000 }).should('be.visible')
+  cy.get('[data-testid="snippet-editor"] textarea', { timeout: 30000 }).should('be.visible')
 }

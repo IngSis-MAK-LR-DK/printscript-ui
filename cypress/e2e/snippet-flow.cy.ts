@@ -21,14 +21,14 @@ describe('Ciclo de vida de un snippet', () => {
 
   it('abre el detalle con el codigo guardado', () => {
     openSnippet(name)
-    cy.get('[data-testid="snippet-editor"]').should('have.value', code)
+    cy.get('[data-testid="snippet-editor"] textarea').should('have.value', code)
   })
 
   it('lo corre y muestra la salida en vivo', () => {
     openSnippet(name)
     cy.get('[data-testid="PlayArrowIcon"]').click()
     // Dos WebSocket encadenados (UI -> handler -> adapter): puede tardar.
-    cy.get('[data-testid="run-output"]', { timeout: 60000 }).should('have.value', 'hola')
+    cy.get('[data-testid="run-output"] textarea', { timeout: 60000 }).should('have.value', 'hola')
   })
 
   it('crea un caso de prueba y lo corre', () => {
@@ -58,7 +58,7 @@ describe('Ciclo de vida de un snippet', () => {
   it('edita y guarda el codigo', () => {
     cy.intercept('PUT', '**/snippets/*').as('update')
     openSnippet(name)
-    cy.get('[data-testid="snippet-editor"]').type('{end}\nprintln("chau");', { parseSpecialCharSequences: true })
+    cy.get('[data-testid="snippet-editor"] textarea').type('{end}\nprintln("chau");', { parseSpecialCharSequences: true })
     cy.get('[data-testid="SaveIcon"]').click()
     cy.wait('@update').its('response.statusCode').should('eq', 200)
   })
