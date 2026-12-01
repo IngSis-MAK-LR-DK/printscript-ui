@@ -4,13 +4,19 @@ import { cleanupSnippet, searchSnippet, visitHome } from '../support/helpers'
 describe('Cargar un snippet desde un archivo', () => {
   /**
    * La UI decide si un archivo es valido con la lista de lenguajes del backend (/languages): si el
-   * archivo se elige antes de que llegue, lo rechaza. Se recarga y se espera esa respuesta.
+   * archivo se elige antes de que esa lista este cargada, lo rechaza. Esperar la respuesta de red
+   * no alcanza (React puede no haber renderizado todavia), asi que se espera una señal visible: el
+   * modal de "Add Snippet" solo ofrece versiones cuando la lista ya esta en memoria.
    */
   const waitForLanguages = () => {
-    cy.intercept('GET', '**/languages').as('languages')
-    cy.reload()
-    cy.wait('@languages').its('response.statusCode').should('eq', 200)
-    cy.contains('th', 'Name').should('be.visible')
+    cy.get('[data-testid="add-snippet"]').click()
+    cy.get('[data-testid="create-snippet"]').click()
+    cy.get('#version').click()
+    cy.get('[role="listbox"] [role="option"]', { timeout: 30000 }).should('have.length.greaterThan', 0)
+    // Se cierran la lista de versiones y el modal para dejar la pantalla como estaba.
+    cy.get('body').type('{esc}')
+    cy.get('body').type('{esc}')
+    cy.get('#name').should('not.exist')
   }
 
   const name = `cypress-archivo-${Date.now()}`
