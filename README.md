@@ -112,11 +112,27 @@ If you get a 401 loop when getting the token:
 ## Pruebas E2E (Cypress)
 
 Corren contra un ambiente real (dev), con un usuario de prueba de Auth0. Los specs están en
-`cypress/e2e/`: autenticación, navegación y el ciclo completo de un snippet (crear, correr por
-WebSocket, caso de prueba, editar, borrar).
+`cypress/e2e/`:
+
+| Spec | Qué cubre |
+|---|---|
+| `auth` | Sin sesión se redirige a Auth0 (también en `/rules`); con sesión entra a la tabla |
+| `home` | Barra, buscador, menú de agregar, validaciones del modal, paginación y abrir/cerrar un detalle |
+| `navigation` | Barra de navegación, ida y vuelta a Rules, estados del filtro de validez |
+| `snippet-flow` | Ciclo completo: crear, abrir, correr por WebSocket, casos de prueba (Pass, Fail, borrar), editar, borrar |
+| `snippet-upload` | Crear cargando un archivo `.ps` y rechazo de extensiones no soportadas |
+| `snippet-actions` | Formatear, descargar (original y formateado), compartir, guardar deshabilitado y confirmar/cancelar el borrado |
+| `snippet-execution` | `readInput` interactivo, rechazo de código inválido al crear y error en tiempo de ejecución |
+| `snippet-validity` | Búsqueda por nombre, estado "Not valid", reglas incumplidas con línea y columna, filtro de validez |
+| `rules` | Reglas de lint y de formato: listar, cambiar, guardar y comprobar que persisten (se restauran) |
+
+Cada spec crea snippets con nombre único y los borra al terminar (y un `after` los limpia si un
+test falló a mitad), así que no dejan datos en dev.
 
 1. Copiá `cypress.env.example.json` a `cypress.env.json` (está en `.gitignore`) y completá el
    dominio de Auth0 y el usuario de prueba. O usá variables `CYPRESS_AUTH0_DOMAIN`, etc.
+   `SHARE_QUERY` (opcional, por defecto `lulo`) es el prefijo de otro usuario del tenant con quien
+   se prueba compartir: el propio usuario nunca se ofrece.
 2. `CYPRESS_BASE_URL=https://<url-de-dev> npm run cypress` (interactivo) o `npm run e2e` (headless).
 
 En GitHub, el workflow **E2E (dev)** se lanza a mano y usa los secretos `E2E_*`.

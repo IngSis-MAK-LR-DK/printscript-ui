@@ -55,6 +55,16 @@ describe('Ciclo de vida de un snippet', () => {
     cy.get('[data-testid="test-result"]', { timeout: 60000 }).should('contain', 'Fail')
   })
 
+  it('el caso de prueba guardado persiste y se puede borrar', () => {
+    cy.intercept('DELETE', '**/snippets/*/tests/*').as('removeTest')
+    openSnippet(name)
+    cy.get('[data-testid="BugReportIcon"]').click()
+    cy.contains('[role="tab"]', 'imprime hola', { timeout: 30000 }).click()
+    cy.contains('button', 'Remove').click()
+    cy.wait('@removeTest').its('response.statusCode').should('be.oneOf', [200, 204])
+    cy.contains('[role="tab"]', 'imprime hola').should('not.exist')
+  })
+
   it('edita y guarda el codigo', () => {
     cy.intercept('PUT', '**/snippets/*').as('update')
     openSnippet(name)
